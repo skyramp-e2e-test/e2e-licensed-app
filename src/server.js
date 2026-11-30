@@ -68,7 +68,7 @@ app.get('/api/status', (req, res) => {
 });
 
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok' });
+  res.json({ status: 'ok', uptimeSeconds: Math.round(process.uptime()) });
 });
 
 app.listen(port, () => {
