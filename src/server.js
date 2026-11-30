@@ -71,6 +71,10 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
+app.get('/api/version', (req, res) => {
+  res.json({ version: require('../package.json').version });
+});
+
 app.listen(port, () => {
   console.log(`Server listening on port ${port}`);
 });
